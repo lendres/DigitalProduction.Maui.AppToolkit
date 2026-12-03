@@ -18,7 +18,6 @@
 		<OutputType>Exe</OutputType>
 		<RootNamespace>DigitalProduction.Demo</RootNamespace>
 		<UseMaui>true</UseMaui>
-		<DisableMauiImplicitPackageReferences>true</DisableMauiImplicitPackageReferences>
 		<SingleProject>true</SingleProject>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
@@ -82,6 +81,7 @@
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Maui.Markup" Version="7.0.0" />
 		<PackageReference Include="DigitalProduction.Maui.Images" Version="1.2.0" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.110" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
 	</ItemGroup>
 
