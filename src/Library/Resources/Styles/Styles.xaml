@@ -76,14 +76,16 @@
 	-->
 	<Style TargetType="Button" ApplyToDerivedTypes="True" BasedOn="{StaticResource ButtonBaseStyle}"/>
 
-	<Style TargetType="ImageButton" ApplyToDerivedTypes="True" x:Key="ImageButtonBaseStyle">
-		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={DynamicResource Primary}, Dark={DynamicResource PrimaryDark}}"/>
+	<Style TargetType="ImageButton" ApplyToDerivedTypes="True" x:Key="ImageButtonLayoutStyle">
 		<Setter Property="BorderWidth" Value="0"/>
 		<Setter Property="CornerRadius" Value="8"/>
 		<Setter Property="Padding" Value="0"/>
 		<Setter Property="MinimumHeightRequest" Value="32"/>
 		<Setter Property="MinimumWidthRequest" Value="32"/>
 		<Setter Property="VerticalOptions" Value="Center"/>
+	</Style>
+	<Style TargetType="ImageButton" ApplyToDerivedTypes="True" BasedOn="{StaticResource ImageButtonLayoutStyle}" x:Key="ImageButtonBaseStyle">
+		<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={DynamicResource Primary}, Dark={DynamicResource PrimaryDark}}"/>
 		<Setter Property="VisualStateManager.VisualStateGroups">
 			<VisualStateGroupList>
 				<VisualStateGroup x:Name="CommonStates">
@@ -608,7 +610,10 @@
 	</Style>
 
 	<!-- Stepper -->
-	<Style TargetType="dpcontrols:StepperButton" ApplyToDerivedTypes="True" BasedOn="{StaticResource ImageButtonBaseStyle}" x:Key="StepperButtonBaseStyle">
+	<Style TargetType="dpcontrols:StepperButton" ApplyToDerivedTypes="True" BasedOn="{StaticResource ImageButtonLayoutStyle}" x:Key="StepperButtonBaseStyle">
+		<Setter Property="Background">
+			<SolidColorBrush Color="{AppThemeBinding Light={DynamicResource Primary}, Dark={DynamicResource PrimaryDark}}"/>
+		</Setter>
 		<Setter Property="WidthRequest" Value="22"/>
 		<Setter Property="HeightRequest" Value="22"/>
 		<Setter Property="MinimumWidthRequest" Value="10"/>
@@ -623,23 +628,31 @@
 				<VisualStateGroup x:Name="CommonStates">
 					<VisualState x:Name="Normal">
 						<VisualState.Setters>
-							<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={DynamicResource Primary}, Dark={DynamicResource PrimaryDark}}"/>
+							<Setter Property="Background">
+								<SolidColorBrush Color="{AppThemeBinding Light={DynamicResource Primary}, Dark={DynamicResource PrimaryDark}}"/>
+							</Setter>
 						</VisualState.Setters>
 					</VisualState>
 					<VisualState x:Name="Disabled">
 						<VisualState.Setters>
 							<Setter Property="Source" Value="{AppThemeBinding Light=minus_gray600.png, Dark=minus_gray400.png}"/>
-							<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={DynamicResource Gray200}, Dark={DynamicResource Gray600}}"/>
+							<Setter Property="Background">
+								<SolidColorBrush Color="{AppThemeBinding Light={DynamicResource Gray200}, Dark={DynamicResource Gray600}}"/>
+							</Setter>
 						</VisualState.Setters>
 					</VisualState>
 					<VisualState x:Name="Pressed">
 						<VisualState.Setters>
-							<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={DynamicResource Blue200Accent}, Dark={DynamicResource Blue200Accent}}"/>
+							<Setter Property="Background">
+								<SolidColorBrush Color="{AppThemeBinding Light={DynamicResource Blue200Accent}, Dark={DynamicResource Blue200Accent}}"/>
+							</Setter>
 						</VisualState.Setters>
 					</VisualState>
 					<VisualState x:Name="PointerOver">
 						<VisualState.Setters>
-							<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={DynamicResource Blue100Accent}, Dark={DynamicResource Blue100Accent}}"/>
+							<Setter Property="Background">
+								<SolidColorBrush Color="{AppThemeBinding Light={DynamicResource Blue100Accent}, Dark={DynamicResource Blue100Accent}}"/>
+							</Setter>
 						</VisualState.Setters>
 					</VisualState>
 				</VisualStateGroup>
@@ -655,23 +668,31 @@
 				<VisualStateGroup x:Name="CommonStates">
 					<VisualState x:Name="Normal">
 						<VisualState.Setters>
-							<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={DynamicResource Primary}, Dark={DynamicResource PrimaryDark}}"/>
+							<Setter Property="Background">
+								<SolidColorBrush Color="{AppThemeBinding Light={DynamicResource Primary}, Dark={DynamicResource PrimaryDark}}"/>
+							</Setter>
 						</VisualState.Setters>
 					</VisualState>
 					<VisualState x:Name="Disabled">
 						<VisualState.Setters>
 							<Setter Property="Source" Value="{AppThemeBinding Light=plus_gray600.png, Dark=plus_gray400.png}"/>
-							<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={DynamicResource Gray200}, Dark={DynamicResource Gray600}}"/>
+							<Setter Property="Background">
+								<SolidColorBrush Color="{AppThemeBinding Light={DynamicResource Gray200}, Dark={DynamicResource Gray600}}"/>
+							</Setter>
 						</VisualState.Setters>
 					</VisualState>
 					<VisualState x:Name="Pressed">
 						<VisualState.Setters>
-							<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={DynamicResource Blue200Accent}, Dark={DynamicResource Blue200Accent}}"/>
+							<Setter Property="Background">
+								<SolidColorBrush Color="{AppThemeBinding Light={DynamicResource Blue200Accent}, Dark={DynamicResource Blue200Accent}}"/>
+							</Setter>
 						</VisualState.Setters>
 					</VisualState>
 					<VisualState x:Name="PointerOver">
 						<VisualState.Setters>
-							<Setter Property="BackgroundColor" Value="{AppThemeBinding Light={DynamicResource Blue100Accent}, Dark={DynamicResource Blue100Accent}}"/>
+							<Setter Property="Background">
+								<SolidColorBrush Color="{AppThemeBinding Light={DynamicResource Blue100Accent}, Dark={DynamicResource Blue100Accent}}"/>
+							</Setter>
 						</VisualState.Setters>
 					</VisualState>
 				</VisualStateGroup>
