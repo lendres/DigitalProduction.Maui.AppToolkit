@@ -51,3 +51,5 @@ Callers should resolve relative paths and bare file names before validation; the
 not enforce or normalize this input contract. With `RequireFileToExist=true`, the file itself
 must exist. With it disabled, only file name validity is checked; the file and parent directory
 do not have to exist.
+
+Version 0.16.0 requires .NET 11 with default C# 15, MAUI 11, and CommunityToolkit.Maui 17. Version 0.15.6 is the final .NET 10 version and is no longer maintained. Android requires API 24 or later.
