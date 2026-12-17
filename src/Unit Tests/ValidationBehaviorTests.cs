@@ -27,13 +27,13 @@ public class ValidationBehaviorTests : IDisposable
 	public async Task FileValidationUpdatesValidityAndError()
 	{
 		using var behavior = new FileExistsValidationBehavior { Value = Path.GetFullPath("Test File.txt") };
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 		Assert.True(behavior.IsValid);
 		Assert.False(behavior.IsNotValid);
 		Assert.Equal(PathErrorType.None, behavior.Error);
 
 		behavior.Value += ".missing";
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 		Assert.False(behavior.IsValid);
 		Assert.True(behavior.IsNotValid);
 		Assert.Equal(PathErrorType.FileNotFound, behavior.Error);
@@ -44,11 +44,11 @@ public class ValidationBehaviorTests : IDisposable
 	public async Task DirectoryValidationDistinguishesFilesAndDirectories()
 	{
 		using var behavior = new DirectoryExistsValidationBehavior { Value = AppContext.BaseDirectory };
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 		Assert.True(behavior.IsValid);
 		Assert.Equal(PathErrorType.None, behavior.Error);
 		behavior.Value = Path.GetFullPath("Test File.txt");
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 		Assert.False(behavior.IsValid);
 		Assert.Equal(PathErrorType.DirectoryNotFound, behavior.Error);
 	}
@@ -61,7 +61,7 @@ public class ValidationBehaviorTests : IDisposable
 			Flags = ValidationFlags.ValidateOnValueChanged,
 			Value = Path.Combine(AppContext.BaseDirectory, Guid.NewGuid().ToString(), "file.txt")
 		};
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 		Assert.True(behavior.IsValid);
 		Assert.Equal(PathValidationResult.Valid, behavior.Error);
 		behavior.RequireFileToExist = true;
@@ -115,7 +115,7 @@ public class ValidationBehaviorTests : IDisposable
 			RequireFileToExist	= requireFileToExist,
 			Value				= value
 		};
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 
 		Assert.Equal(expected, behavior.Error);
 		Assert.Equal(expected == PathValidationResult.Valid, behavior.IsValid);
@@ -145,7 +145,7 @@ public class ValidationBehaviorTests : IDisposable
 			RequireFileToExist	= requireFileToExist,
 			Value				= value
 		};
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 
 		Assert.Equal(expected, behavior.Error);
 		Assert.False(behavior.IsValid);
@@ -164,12 +164,12 @@ public class ValidationBehaviorTests : IDisposable
 			RequireFileToExist	= requireFileToExist,
 			Value				= Path.Combine(files.DirectoryPath, new string('a', 256))
 		};
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 		Assert.Equal(PathValidationResult.TooLong, behavior.Error);
 		Assert.True(behavior.IsNotValid);
 
 		behavior.Value = files.DirectoryPath + Path.DirectorySeparatorChar;
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 		Assert.Equal(PathValidationResult.ZeroLength, behavior.Error);
 		Assert.True(behavior.IsNotValid);
 	}
@@ -183,7 +183,7 @@ public class ValidationBehaviorTests : IDisposable
 			Flags	= ValidationFlags.ValidateOnValueChanged,
 			Value	= Path.Combine(files.DirectoryPath, "missing.txt")
 		};
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 		Assert.Equal(PathValidationResult.Valid, behavior.Error);
 
 		behavior.RequireFileToExist = true;
@@ -216,16 +216,16 @@ public class ValidationBehaviorTests : IDisposable
 			RequireFileToExist	= true,
 			Value				= files.ExistingFile
 		};
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 		Assert.Equal(PathValidationResult.Valid, behavior.Error);
 
 		File.Delete(files.ExistingFile);
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 		Assert.Equal(PathValidationResult.PathDoesNotExist, behavior.Error);
 		Assert.True(behavior.IsNotValid);
 
 		File.WriteAllText(files.ExistingFile, "restored");
-		await behavior.ForceValidate();
+		await behavior.ForceValidate(TestContext.Current.CancellationToken);
 		Assert.Equal(PathValidationResult.Valid, behavior.Error);
 		Assert.True(behavior.IsValid);
 	}
@@ -263,9 +263,9 @@ public class ValidationBehaviorTests : IDisposable
 		using var file = new FileExistsValidationBehavior();
 		using var directory = new DirectoryExistsValidationBehavior();
 		using var name = new FileNameValidationBehavior();
-		await file.ForceValidate();
-		await directory.ForceValidate();
-		await name.ForceValidate();
+		await file.ForceValidate(TestContext.Current.CancellationToken);
+		await directory.ForceValidate(TestContext.Current.CancellationToken);
+		await name.ForceValidate(TestContext.Current.CancellationToken);
 		Assert.Equal(PathErrorType.FileNotFound, file.Error);
 		Assert.Equal(PathErrorType.DirectoryNotFound, directory.Error);
 		Assert.Equal(PathValidationResult.ZeroLength, name.Error);
