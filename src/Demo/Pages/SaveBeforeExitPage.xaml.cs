@@ -11,7 +11,7 @@ public partial class SaveBeforeExitPage : BasePage<SaveBeforeExitPageViewModel>
 		InitializeComponent();
 	}
 
-	async public void OnNew(object sender, EventArgs eventArgs)
+	async public void OnNew(object? sender, EventArgs eventArgs)
 	{
 		SaveChoice closeChoice = await BindingContext.SaveService.PromptSaveChangesAsync();
 

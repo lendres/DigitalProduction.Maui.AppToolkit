@@ -33,7 +33,7 @@ public partial class DigitalProductionMainPage : ContentPage
 	/// </summary>
 	/// <param name="sender">Sender.</param>
 	/// <param name="eventArgs">Event arguments.</param>
-	protected void OnExit(object sender, EventArgs eventArgs)
+	protected void OnExit(object? sender, EventArgs eventArgs)
 	{
 		Application.Current?.Quit();
 	}
