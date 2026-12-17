@@ -67,7 +67,7 @@ public partial class DataGridExamplePage : BasePage<DataGridViewModel>
 		PeopleDataGrid.ScrollTo(BindingContext.SelectedItem!, ScrollToPosition.Center, false);
 	}
 
-	async void OnEdit(object sender, EventArgs eventArgs)
+	async void OnEdit(object? sender, EventArgs eventArgs)
 	{
 		await Shell.Current.GoToAsync(nameof(PersonEditPage), true, new Dictionary<string, object>
 		{
@@ -75,7 +75,7 @@ public partial class DataGridExamplePage : BasePage<DataGridViewModel>
 		});
 	}
 
-	async void OnDelete(object sender, EventArgs eventArgs)
+	async void OnDelete(object? sender, EventArgs eventArgs)
 	{
 		bool result = await DisplayAlertAsync("Delete", "Delete the selected item, do you wish to continue?", "Yes", "No");
 
@@ -88,12 +88,12 @@ public partial class DataGridExamplePage : BasePage<DataGridViewModel>
 
 	#region Menu
 
-	void OnFind(object sender, EventArgs eventArgs)
+	void OnFind(object? sender, EventArgs eventArgs)
 	{
 		ShowFindDialogBox();
 	}
 
-	void OnFindNext(object sender, EventArgs eventArgs)
+	void OnFindNext(object? sender, EventArgs eventArgs)
 	{
 		if (BindingContext.RequireSearchString)
 		{
@@ -137,7 +137,7 @@ public partial class DataGridExamplePage : BasePage<DataGridViewModel>
 		}
 	}
 	
-	private void OnScrollToSelection(object sender, EventArgs eventArgs)
+	private void OnScrollToSelection(object? sender, EventArgs eventArgs)
 	{
 		if (BindingContext.SelectedItem != null)
 		{

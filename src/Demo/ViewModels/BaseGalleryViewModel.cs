@@ -13,7 +13,7 @@ public abstract class BaseGalleryViewModel : BaseViewModel
 			throw new InvalidOperationException($"Duplicate {nameof(SectionModel)}.{nameof(SectionModel.ViewModelType)} found for {duplicatedSectionModels[0].ViewModelType}");
 		}
 
-		Items = [.. items.OrderBy(x => x.Title)];
+		Items = items.OrderBy(x => x.Title).ToArray();
 	}
 
 	public IReadOnlyList<SectionModel> Items { get; }

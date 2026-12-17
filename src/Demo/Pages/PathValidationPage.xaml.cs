@@ -17,7 +17,7 @@ public partial class PathValidationPage : BasePage<PathValidationPageViewModel>
 
 	#region Events
 
-	async void OnBrowseForInputFile(object sender, EventArgs eventArgs)
+	async void OnBrowseForInputFile(object? sender, EventArgs eventArgs)
 	{
 		PickOptions pickOptions = new() { PickerTitle="Select an Input File", FileTypes=DigitalProduction.Maui.IO.FileTypes.Xml };
 		FileResult? result      = await BrowseForFile(pickOptions);
@@ -28,7 +28,7 @@ public partial class PathValidationPage : BasePage<PathValidationPageViewModel>
 		}
 	}
 
-	async void OnBrowseForAuxiliaryFile(object sender, EventArgs eventArgs)
+	async void OnBrowseForAuxiliaryFile(object? sender, EventArgs eventArgs)
 	{
 		PickOptions pickOptions = new() { PickerTitle="Select an Auxiliary File", FileTypes=DigitalProduction.Maui.IO.FileTypes.Xml };
 		FileResult? result = await BrowseForFile(pickOptions);
@@ -39,7 +39,7 @@ public partial class PathValidationPage : BasePage<PathValidationPageViewModel>
 		}
 	}
 
-	async void OnBrowseOutputDirectory(object sender, EventArgs eventArgs)
+	async void OnBrowseOutputDirectory(object? sender, EventArgs eventArgs)
 	{
 		CancellationToken cancellationToken	= new();
 		FolderPickerResult folderResult		= await FolderPicker.PickAsync(OutputDirectoryEntry.Text, cancellationToken);
@@ -63,7 +63,7 @@ public partial class PathValidationPage : BasePage<PathValidationPageViewModel>
 		return null;
 	}
 
-	async void OnSubmit(object sender, EventArgs eventArgs)
+	async void OnSubmit(object? sender, EventArgs eventArgs)
 	{
 		await DisplayAlertAsync("Success", "All entries are valid!", "Ok");
 	}

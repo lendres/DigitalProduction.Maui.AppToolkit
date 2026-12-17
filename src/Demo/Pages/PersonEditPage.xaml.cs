@@ -10,7 +10,7 @@ public partial class PersonEditPage : BasePage<PersonViewModel>
 		InitializeComponent();
 	}
 
-	async public void OnSave(object sender, EventArgs eventArgs)
+	async public void OnSave(object? sender, EventArgs eventArgs)
 	{
 		// Navigate back with a result.
 		Dictionary<string, object> navigationParameter = new()
@@ -21,7 +21,7 @@ public partial class PersonEditPage : BasePage<PersonViewModel>
 		await Shell.Current.GoToAsync("../", true, navigationParameter);
 	}
 
-	async public void OnCancel(object sender, EventArgs eventArgs)
+	async public void OnCancel(object? sender, EventArgs eventArgs)
 	{
 		// Navigate back with a result.
 		Dictionary<string, object> navigationParameter = new()

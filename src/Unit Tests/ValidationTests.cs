@@ -162,7 +162,7 @@ public class ValidationTests
 		// Basic checks that non-numeric is false and numeric is true.
 		IsNotDuplicateStringRule rule = new()
 		{
-			Values                  = ["Name 1", "Name 2"],
+			Values                  = (string[])["Name 1", "Name 2"],
 			ExcludeValue            = "Exclude Name"
 		};
 
