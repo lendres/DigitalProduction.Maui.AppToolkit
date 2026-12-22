@@ -63,10 +63,10 @@
 
 	<ItemGroup>
 		<PackageReference Include="akgul.Maui.DataGrid" Version="4.0.6" />
-		<PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="18.0.0" />
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-		<PackageReference Include="DigitalProduction.Maui" Version="0.12.0" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.0" />
+		<PackageReference Include="DigitalProduction.Maui" Version="0.12.1" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
 	</ItemGroup>
 
 	<ItemGroup>
