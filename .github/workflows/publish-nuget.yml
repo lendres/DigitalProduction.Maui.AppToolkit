@@ -47,8 +47,13 @@ jobs:
       - name: Install MAUI workloads
         run: dotnet workload install maui
 
+      - name: Build unit tests
+        # Non-UI tests do not need an interactive Windows App Runtime bootstrapper.
+        run: dotnet build "src/Unit Tests/Unit Tests.csproj" --configuration Release -p:SkipLocalNuGetCopy=true -p:WindowsAppSdkBootstrapInitialize=false
+
       - name: Test
-        run: dotnet run --project "src/Unit Tests/Unit Tests.csproj" --configuration Release -p:SkipLocalNuGetCopy=true
+        timeout-minutes: 5
+        run: dotnet "src/Unit Tests/bin/Release/net11.0-windows10.0.19041.0/Unit Tests.dll"
 
       - name: Pack
         run: dotnet pack src/Library/DigitalProduction.Maui.AppToolKit.csproj --configuration Release --output artifacts -p:GeneratePackageOnBuild=false -p:SkipLocalNuGetCopy=true
